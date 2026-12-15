@@ -6,11 +6,11 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.widget.TextView
+import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : ComponentActivity() {
 
     private lateinit var statusView: TextView
 
@@ -60,8 +60,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun startTelemetryService() {
-        val intent = Intent(this, BleTelemetryService::class.java)
-        ContextCompat.startForegroundService(this, intent)
-        statusView.text = "BLE 텔레메트리 서비스 실행 중.\n\n1. Android Auto 개발자 설정에서 '알 수 없는 출처' 활성화\n2. 안드로이드 오토 모니터에서 TesDash AA 실행"
+        try {
+            val intent = Intent(this, BleTelemetryService::class.java)
+            ContextCompat.startForegroundService(this, intent)
+            statusView.text = "BLE 텔레메트리 서비스 실행 중.\n\n1. Android Auto 개발자 설정에서 '알 수 없는 출처' 활성화\n2. 안드로이드 오토 모니터에서 TesDash AA 실행"
+        } catch (e: Exception) {
+            statusView.text = "서비스 시작 오류: ${e.message}"
+        }
     }
 }
