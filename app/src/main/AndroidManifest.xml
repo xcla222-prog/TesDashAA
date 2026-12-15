@@ -13,6 +13,7 @@
 
     <application
         android:allowBackup="true"
+        android:icon="@android:drawable/ic_dialog_info"
         android:label="TesDash AA"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.DeviceDefault.DayNight">
@@ -20,6 +21,10 @@
         <meta-data
             android:name="com.google.android.gms.car.application"
             android:resource="@xml/automotive_app_desc" />
+
+        <meta-data
+            android:name="androidx.car.app.minCarApiLevel"
+            android:value="1" />
 
         <activity
             android:name=".MainActivity"
