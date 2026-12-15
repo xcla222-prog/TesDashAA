@@ -1,0 +1,32 @@
+이름: TesDash AA APK 빌드
+
+위에:
+ 푸시:
+ 지점: [주요, 마스터 ]
+ 워크플로우_dispatch:
+
+직업:
+ 빌드:
+ 실행 중: 우분투-latest
+
+ 단계:
+ - 이름: 체크아웃 저장소
+ 용도: actions/checkout@v4
+
+ - 이름: JDK 설정 17
+ 용도: actions/setup-java@v4
+ 와 함께:
+ 자바 버전: '17'
+ 분배: '테무린'
+
+ - 이름: 설정 Gradle
+ 용도: gradle/actions/setup-gradle@v3
+
+ - 이름: 빌드 디버그 APK
+ 실행: Gradle assembleDebug
+
+ - 이름: APK 아티팩트 업로드
+ 용도: actions/upload-artifact@v4
+ 와 함께:
+ 이름: 테스대시AA-debug-apk
+ 경로: 앱/빌드/outputs/APK/debug/앱-debug.APK
