@@ -1,0 +1,58 @@
+<?xml 버전="1.0" 인코딩="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android ">
+
+ <uses-permission android:name="androidx.car.app.NAVIGATION_TEMPLATES" />
+ <uses-permission android:name="androidx.car.app.ACCESS_SURFARE" />
+
+ <uses-permission Android:name="android.permission.BLUEOTUS_CONNECT" />
+ 사용 허가
+ Android:name="android.permission.Bluetooth_SCAN"
+ 안드로이드: usPermissionFlags= "neverForLocation" />
+ <uses-permission Android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+ <uses-permission Android:name="android.permission.FOREGROUND_SERVICE" />
+ <uses-permission Android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+
+ <uses-feature
+ 안드로이드:name="android.hardware_le"
+ 안드로이드: required="true" />
+
+ <응용 프로그램
+ 안드로이드:allowBackup="true"
+ 안드로이드:label="TesDash AA"
+ 안드로이드:theme="@style/theme.Material3.DayNight">
+
+ <meta 데이터
+ 안드로이드:name="안드로이드x.car.app.minCarApiLevel"
+ 안드로이드:value="1" />
+
+ <meta 데이터
+ 안드로이드:name="com.google.android.gms.car.application"
+ 안드로이드:resource="@xml/automotive_app_desc" />
+
+ <활동
+ 안드로이드:name="주요 활동"
+ 안드로이드: exported="true">
+ <intent 필터>
+ <액션 안드로이드:name="안드로이드.intent.action.MAIN" />
+ <category 안드로이드:name="안드로이드.intent.category.LAUNCHER" />
+ </intent 필터>
+ </활동>
+
+ <서비스
+ 안드로이드:name="TeslaCarAppService"
+ 안드로이드: exported="true">
+ <intent 필터>
+ <액션 안드로이드:name="안드로이드x.car.app.CarAppService" />
+ <category 안드로이드:name="안드로이드x.car.app.category.NAVIGATION" />
+ </intent 필터>
+ </서비스>
+
+ <서비스
+ 안드로이드:name="블텔레메트리서비스"
+ 안드로이드:enabled="true"
+ 안드로이드: exported="false"
+ 안드로이드:forgeServiceType="connectedDevice" />
+
+ </응용 프로그램>
+</manifest>
