@@ -14,10 +14,23 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Install Gradle
-        run: sudo apt-get update && sudo apt-get install -y gradle
+      - name: Setup Android SDK and Gradle 8.7
+        run: |
+          mkdir -p ~/android-sdk/cmdline-tools ~/gradle
+          curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o cmdline-tools.zip
+          unzip -q cmdline-tools.zip -d ~/android-sdk/cmdline-tools
+          mv ~/android-sdk/cmdline-tools/cmdline-tools ~/android-sdk/cmdline-tools/latest
+          export ANDROID_HOME=$HOME/android-sdk
+          export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools" >/dev/null
+          curl -sSL https://services.gradle.org/distributions/gradle-8.7-bin.zip -o gradle-8.7.zip
+          unzip -q gradle-8.7.zip -d ~/gradle
       - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
+        run: |
+          export ANDROID_HOME=$HOME/android-sdk
+          echo "sdk.dir=$HOME/android-sdk" > local.properties
+          ~/gradle/gradle-8.7/bin/gradle :app:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: TesDashAA-debug-apk
